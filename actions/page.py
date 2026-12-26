@@ -1,0 +1,9 @@
+"""Bouton « page » : ouvre une page de l'application, avec le bouton de retour vers Serena."""
+from pathlib import Path
+
+from commun import envoyer_page
+
+# La page envoyée doit tenir en un seul fichier : pages/style.css y est intégré au moment de l'envoi.
+page = Path("pages", "accueil.html").read_text(encoding="utf-8")
+css = Path("pages", "style.css").read_text(encoding="utf-8")
+envoyer_page(page.replace('<link rel="stylesheet" href="style.css">', f"<style>\n{css}</style>"), "Accueil")
